@@ -46,6 +46,12 @@ fit tests along with the number of right, wrong and exceptions. Additionally the
 test and the title are displayed.
 
 ## Configuration
+
+Run `mvn verify -DskipFitTests` to skip only the Fit tests for one build.
+This leaves other test runners enabled and does not create or update Fit
+reports. Use `ignoreFailures` if you want to run the tests and keep the
+reports even when a fixture fails.
+
 The following parameters can be specified in the `configuration` section in `execution`:
 
 <dl>
@@ -63,6 +69,9 @@ The following parameters can be specified in the `configuration` section in `exe
 
 <dt>ignoreFailures</dt>
 <dd>ignore failures? Default: false</dd>
+
+<dt>skipFitTests</dt>
+<dd>Skip Fit execution, including source directory checks. Default: false</dd>
 
 <dt>sourceEncoding</dt>
 <dd>encoding of input files Default: ${project.build.sourceEncoding}</dd>

@@ -86,6 +86,10 @@ public class FitMojo extends AbstractMojo {
 	@Parameter(defaultValue = "false")
 	private boolean ignoreFailures;
 
+	/** Skip Fit tests without affecting other test runners. */
+	@Parameter(property = "skipFitTests", defaultValue = "false")
+	private boolean skipFitTests;
+
 	/** encoding of input files */
 	@Parameter(defaultValue="${project.build.sourceEncoding}")
 	private String sourceEncoding;
@@ -102,6 +106,11 @@ public class FitMojo extends AbstractMojo {
 
 	@Override
 	public void execute() throws MojoExecutionException, MojoFailureException {
+		if (skipFitTests) {
+			getLog().info("Skipping Fit tests");
+			return;
+		}
+
 		getLog().info(String.format("Executing fit tests (%s) in %s", sourceIncludes, sourceDirectory.getPath()));
 		getLog().info(String.format("Writing results to %s", outputDirectory.getPath()));
 		try {
